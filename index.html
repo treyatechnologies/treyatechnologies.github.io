@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Rend le site responsive sur mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TREYA' COIFFURE — Salon afro à Abidjan</title>
+
+  <!-- Polices Google : moderne et chaleureuse -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================
+       1. VARIABLES & RÉINITIALISATION
+       Couleurs du drapeau ivoirien : orange, blanc, vert
+       ============================================ */
+    :root {
+      --orange: #F77F00;       /* Orange du drapeau */
+      --orange-fonce: #d96d00;
+      --vert: #009E60;         /* Vert du drapeau */
+      --vert-fonce: #007e4c;
+      --blanc: #ffffff;
+      --creme: #fdfaf5;        /* Fond doux pour la lisibilité */
+      --noir: #1c1b1a;
+      --gris: #6b665e;
+      --whatsapp: #25D366;     /* Vert officiel WhatsApp */
+      --transition: 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth; /* Défilement fluide vers les ancres */
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--noir);
+      background: var(--creme);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .conteneur {
+      width: 90%;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    section { padding: 90px 0; }
+
+    .titre-section {
+      font-size: 2.4rem;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    /* Petit trait orange/vert sous les titres */
+    .titre-section::after {
+      content: '';
+      display: block;
+      width: 70px;
+      height: 4px;
+      margin: 14px auto 0;
+      background: linear-gradient(90deg, var(--orange) 50%, var(--vert) 50%);
+      border-radius: 2px;
+    }
+
+    .sous-titre {
+      text-align: center;
+      color: var(--gris);
+      margin-bottom: 50px;
+      font-weight: 300;
+    }
+
+    /* ============================================
+       2. EN-TÊTE / NAVIGATION
+       ============================================ */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(253, 250, 245, 0.95);
+      backdrop-filter: blur(6px);
+      transition: var(--transition);
+    }
+
+    /* Bande tricolore décorative en haut */
+    .bande-tricolore {
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(90deg,
+        var(--orange) 0 33.33%,
+        var(--blanc) 33.33% 66.66%,
+        var(--vert) 66.66% 100%);
+    }
+
+    /* Ombre ajoutée au scroll via JS */
+    header.defilement {
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .barre-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+    }
+
+    /* LOGO EN BADGE ARRONDI
+       Astuce : le logo est une image carrée à fond foncé.
+       On l'affiche dans un cadre arrondi pour qu'il s'intègre
+       élégamment au lieu d'apparaître comme un grand carré. */
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+    .logo img {
+      height: 58px;            /* Ajuste la taille du logo ici */
+      width: 58px;
+      object-fit: cover;       /* Recadre proprement le carré */
+      border-radius: 14px;     /* Coins arrondis = aspect badge */
+      border: 2px solid rgba(247, 127, 0, 0.4); /* Liseré orange discret */
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    }
+    /* Nom du salon affiché à côté du logo */
+    .logo-nom {
+      margin-left: 12px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--noir);
+    }
+    .logo-nom span { color: var(--orange); }
+
+    .menu {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .menu a {
+      font-size: 0.95rem;
+      font-weight: 400;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    /* Soulignement animé au survol */
+    .menu a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0;
+      height: 2px;
+      background: var(--orange);
+      transition: var(--transition);
+    }
+    .menu a:hover::after { width: 100%; }
+
+    /* Bouton menu burger (mobile) */
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+    .burger span {
+      width: 26px;
+      height: 2px;
+      background: var(--noir);
+      transition: var(--transition);
+    }
+
+    /* ============================================
+       3. SECTION HÉROS
+       ============================================ */
+    .heros {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      /* Image de fond + voile sombre pour la lisibilité */
+      background:
+        linear-gradient(rgba(28, 27, 26, 0.55), rgba(28, 27, 26, 0.55)),
+        url('https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: var(--blanc);
+      text-align: center;
+    }
+
+    .heros-contenu { max-width: 780px; margin: 0 auto; }
+
+    .heros h1 {
+      font-size: clamp(2.6rem, 6vw, 4.6rem);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .heros p {
+      font-size: 1.15rem;
+      font-weight: 300;
+      margin-bottom: 36px;
+    }
+
+    /* Bouton réutilisable */
+    .btn {
+      display: inline-block;
+      padding: 15px 40px;
+      background: var(--orange);
+      color: var(--blanc);
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      border-radius: 4px;
+      transition: var(--transition);
+    }
+    .btn:hover {
+      background: var(--orange-fonce);
+      transform: translateY(-2px);
+    }
+    .btn-vert { background: var(--vert); }
+    .btn-vert:hover { background: var(--vert-fonce); }
+
+    /* ============================================
+       4. SECTION À PROPOS
+       ============================================ */
+    .apropos { background: var(--blanc); }
+
+    .apropos-grille {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .apropos-image {
+      height: 440px;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    }
+    .apropos-image img { width: 100%; height: 100%; object-fit: cover; }
+
+    .apropos-texte h2 {
+      font-size: 2.4rem;
+      margin-bottom: 20px;
+    }
+    .apropos-texte p {
+      color: var(--noir);
+      margin-bottom: 18px;
+      font-weight: 300;
+    }
+
+    /* ============================================
+       5. SECTION SERVICES (cartes)
+       ============================================ */
+    .services-grille {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .carte {
+      background: var(--blanc);
+      padding: 40px 28px;
+      text-align: center;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-top: 4px solid var(--orange);
+      transition: var(--transition);
+    }
+    /* Alterne les couleurs de bordure (orange / vert) */
+    .carte:nth-child(even) { border-top-color: var(--vert); }
+    .carte:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .carte-icone {
+      font-size: 2.6rem;
+      margin-bottom: 16px;
+    }
+    .carte h3 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+    .carte p {
+      color: var(--gris);
+      font-weight: 300;
+      margin-bottom: 18px;
+    }
+    .carte .prix {
+      font-weight: 600;
+      color: var(--orange);
+      letter-spacing: 0.5px;
+    }
+
+    /* ============================================
+       6. GALERIE
+       ============================================ */
+    .galerie { background: var(--creme); }
+
+    .galerie-grille {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .galerie-item {
+      height: 260px;
+      overflow: hidden;
+      border-radius: 6px;
+    }
+    .galerie-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .galerie-item:hover img {
+      transform: scale(1.08); /* Léger zoom au survol */
+    }
+
+    /* ============================================
+       7. SECTION TÉMOIGNAGES
+       ============================================ */
+    .temoignages { background: var(--blanc); }
+
+    .temoignages-grille {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 26px;
+    }
+
+    .temoignage {
+      background: var(--creme);
+      border-radius: 8px;
+      padding: 32px 28px;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .temoignage:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .etoiles {
+      color: var(--orange);
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      letter-spacing: 2px;
+    }
+
+    .temoignage-texte {
+      font-style: italic;
+      color: var(--noir);
+      font-weight: 300;
+      margin-bottom: 22px;
+      flex-grow: 1;
+    }
+
+    /* Profil du client : initiales dans une pastille colorée */
+    .client {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .client-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: var(--blanc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .client:nth-child(n) .client-avatar { } /* (placeholder) */
+    .temoignage:nth-child(even) .client-avatar { background: var(--vert); }
+    .client-nom { font-weight: 500; font-size: 0.98rem; }
+    .client-role { font-size: 0.85rem; color: var(--gris); }
+
+    /* ============================================
+       8. PIED DE PAGE
+       ============================================ */
+    footer {
+      background: var(--noir);
+      color: var(--creme);
+      padding: 70px 0 30px;
+    }
+
+    .footer-grille {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+
+    /* Logo du pied de page : mis en valeur sur fond clair arrondi */
+    .footer-logo-img {
+      height: 80px;
+      width: 80px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 2px solid var(--orange);
+      margin-bottom: 16px;
+    }
+
+    .footer-col h3 {
+      font-size: 1.4rem;
+      margin-bottom: 18px;
+    }
+    .footer-col h3 span { color: var(--orange); }
+    .footer-col p {
+      font-weight: 300;
+      margin-bottom: 10px;
+      color: #cfc9be;
+    }
+    .footer-col a:hover { color: var(--orange); }
+
+    .reseaux { display: flex; gap: 18px; margin-top: 8px; }
+    .reseaux a {
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 50%;
+      transition: var(--transition);
+    }
+    .reseaux a:hover {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--blanc);
+    }
+
+    .footer-bas {
+      text-align: center;
+      padding-top: 26px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.85rem;
+      color: #9a948a;
+    }
+
+    /* ============================================
+       9. BOUTON WHATSAPP FLOTTANT
+       ============================================ */
+    .whatsapp-flottant {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1500;
+      width: 60px;
+      height: 60px;
+      background: var(--whatsapp);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      transition: var(--transition);
+      animation: pulsation 2s infinite; /* Effet d'attention */
+    }
+    .whatsapp-flottant:hover {
+      transform: scale(1.1);
+      background: #1ebe57;
+    }
+    .whatsapp-flottant svg {
+      width: 34px;
+      height: 34px;
+      fill: var(--blanc);
+    }
+
+    /* Animation de pulsation douce */
+    @keyframes pulsation {
+      0%   { box-shadow: 0 6px 20px rgba(0,0,0,0.25), 0 0 0 0 rgba(37,211,102,0.5); }
+      70%  { box-shadow: 0 6px 20px rgba(0,0,0,0.25), 0 0 0 14px rgba(37,211,102,0); }
+      100% { box-shadow: 0 6px 20px rgba(0,0,0,0.25), 0 0 0 0 rgba(37,211,102,0); }
+    }
+
+    /* ============================================
+       10. RESPONSIVE (TABLETTE & MOBILE)
+       ============================================ */
+    @media (max-width: 900px) {
+      .services-grille,
+      .galerie-grille { grid-template-columns: repeat(2, 1fr); }
+      .apropos-grille { grid-template-columns: 1fr; }
+      .apropos-image { height: 320px; }
+      .footer-grille { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      section { padding: 60px 0; }
+
+      .logo-nom { font-size: 1.1rem; }
+
+      /* Menu burger visible, menu transformé en panneau latéral */
+      .burger { display: flex; }
+      .menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        background: var(--creme);
+        transition: right 0.4s ease;
+      }
+      .menu.actif { right: 0; } /* Activé par le JS */
+
+      .services-grille,
+      .galerie-grille,
+      .footer-grille { grid-template-columns: 1fr; }
+
+      .titre-section { font-size: 2rem; }
+
+      .whatsapp-flottant { width: 54px; height: 54px; bottom: 18px; right: 18px; }
+      .whatsapp-flottant svg { width: 30px; height: 30px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============ EN-TÊTE ============ -->
+  <header id="entete">
+    <div class="bande-tricolore"></div>
+    <div class="conteneur barre-nav">
+      <!-- LOGO : badge arrondi + nom à côté. Remplace "logo.png" si besoin -->
+      <a href="#heros" class="logo">
+        <img src="logo.png" alt="TREYA' COIFFURE" />
+        <span class="logo-nom">TREYA'<span> COIFFURE</span></span>
+      </a>
+
+      <!-- Menu de navigation -->
+      <ul class="menu" id="menu">
+        <li><a href="#heros">Accueil</a></li>
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#temoignages">Avis</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <!-- Bouton burger (mobile) -->
+      <button class="burger" id="burger" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ SECTION HÉROS ============ -->
+  <section class="heros" id="heros">
+    <div class="conteneur heros-contenu">
+      <h1>Sublimez votre beauté afro à Abidjan</h1>
+      <p>Tresses, dreads, teinture, piercing, gommage et soins naturels. Un salon chaleureux où votre style et la santé de vos cheveux sont notre priorité.</p>
+      <a href="#contact" class="btn">Prendre rendez-vous</a>
+    </div>
+  </section>
+
+  <!-- ============ À PROPOS ============ -->
+  <section class="apropos" id="apropos">
+    <div class="conteneur apropos-grille">
+      <div class="apropos-image">
+        <img src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?auto=format&fit=crop&w=800&q=80" alt="Cliente souriante dans le salon de coiffure afro" />
+      </div>
+      <div class="apropos-texte">
+        <h2>Bienvenue chez TREYA' COIFFURE</h2>
+        <p>Au cœur d'Abidjan, TREYA' COIFFURE célèbre la beauté des cheveux afro. Notre équipe expérimentée maîtrise toutes les techniques : tresses, dreads, teinture, piercing, gommage et soins capillaires.</p>
+        <p>Nous mettons un point d'honneur à offrir un service de qualité et accessible, avec des produits adaptés aux cheveux crépus et bouclés, pour une clientèle exigeante.</p>
+        <a href="#services" class="btn btn-vert">Découvrir nos services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES (6 cartes) ============ -->
+  <section class="services" id="services">
+    <div class="conteneur">
+      <h2 class="titre-section">Nos Services</h2>
+      <p class="sous-titre">Un peu de tout, pour sublimer votre style</p>
+
+      <div class="services-grille">
+        <!-- Carte 1 -->
+        <div class="carte">
+          <div class="carte-icone">💇🏾‍♀️</div>
+          <h3>Tresses & Nattes</h3>
+          <p>Tresses collées, box braids, twists et nattes africaines réalisées avec soin.</p>
+          <span class="prix">À partir de 10 000 FCFA</span>
+        </div>
+
+        <!-- Carte 2 -->
+        <div class="carte">
+          <div class="carte-icone">🌀</div>
+          <h3>Dreads & Locks</h3>
+          <p>Création et entretien de dreadlocks, retwist et soins adaptés à vos locks.</p>
+          <span class="prix">À partir de 12 000 FCFA</span>
+        </div>
+
+        <!-- Carte 3 -->
+        <div class="carte">
+          <div class="carte-icone">🎨</div>
+          <h3>Teinture & Coloration</h3>
+          <p>Colorations modernes et tendances, avec des produits respectueux du cheveu.</p>
+          <span class="prix">À partir de 8 000 FCFA</span>
+        </div>
+
+        <!-- Carte 4 -->
+        <div class="carte">
+          <div class="carte-icone">💎</div>
+          <h3>Piercing</h3>
+          <p>Piercing oreilles et nez réalisé dans des conditions d'hygiène irréprochables.</p>
+          <span class="prix">À partir de 5 000 FCFA</span>
+        </div>
+
+        <!-- Carte 5 -->
+        <div class="carte">
+          <div class="carte-icone">🌿</div>
+          <h3>Gommage & Soins</h3>
+          <p>Gommage du cuir chevelu, masques nourrissants et soins profonds revitalisants.</p>
+          <span class="prix">À partir de 6 000 FCFA</span>
+        </div>
+
+        <!-- Carte 6 -->
+        <div class="carte">
+          <div class="carte-icone">✨</div>
+          <h3>Tissage & Perruque</h3>
+          <p>Pose de tissage, customisation de perruques et lace pour un rendu naturel.</p>
+          <span class="prix">À partir de 15 000 FCFA</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALERIE ============ -->
+  <section class="galerie" id="galerie">
+    <div class="conteneur">
+      <h2 class="titre-section">Galerie</h2>
+      <p class="sous-titre">Un aperçu de nos réalisations</p>
+
+      <div class="galerie-grille">
+        <div class="galerie-item"><img src="https://images.unsplash.com/photo-1595959183082-7b570b7e08e2?auto=format&fit=crop&w=600&q=80" alt="Coiffure afro 1" /></div>
+        <div class="galerie-item"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=600&q=80" alt="Coiffure afro 2" /></div>
+        <div class="galerie-item"><img src="https://images.unsplash.com/photo-1618375531912-867984bdfd87?auto=format&fit=crop&w=600&q=80" alt="Coiffure afro 3" /></div>
+        <div class="galerie-item"><img src="https://images.unsplash.com/photo-1502323777036-f29e3972d82f?auto=format&fit=crop&w=600&q=80" alt="Coiffure afro 4" /></div>
+        <div class="galerie-item"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=600&q=80" alt="Coiffure afro 5" /></div>
+        <div class="galerie-item"><img src="https://images.unsplash.com/photo-1607990281513-2c110a25bd8c?auto=format&fit=crop&w=600&q=80" alt="Coiffure afro 6" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TÉMOIGNAGES (5 clients) ============ -->
+  <section class="temoignages" id="temoignages">
+    <div class="conteneur">
+      <h2 class="titre-section">Avis de nos clients</h2>
+      <p class="sous-titre">Ils nous font confiance</p>
+
+      <div class="temoignages-grille">
+        <!-- Témoignage 1 -->
+        <div class="temoignage">
+          <div class="etoiles">★★★★★</div>
+          <p class="temoignage-texte">« Mes box braids ont tenu des semaines, un travail soigné et un accueil chaleureux. Je recommande vivement ! »</p>
+          <div class="client">
+            <div class="client-avatar">AK</div>
+            <div>
+              <div class="client-nom">Aïcha Koné</div>
+              <div class="client-role">Cocody, Abidjan</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Témoignage 2 -->
+        <div class="temoignage">
+          <div class="etoiles">★★★★★</div>
+          <p class="temoignage-texte">« Le meilleur salon pour l'entretien de mes dreads à Abidjan. Professionnel et à l'écoute. »</p>
+          <div class="client">
+            <div class="client-avatar">SD</div>
+            <div>
+              <div class="client-nom">Serge Diomandé</div>
+              <div class="client-role">Yopougon, Abidjan</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Témoignage 3 -->
+        <div class="temoignage">
+          <div class="etoiles">★★★★★</div>
+          <p class="temoignage-texte">« Ma teinture est superbe et n'a pas abîmé mes cheveux. Une équipe vraiment compétente. »</p>
+          <div class="client">
+            <div class="client-avatar">FB</div>
+            <div>
+              <div class="client-nom">Fatou Bamba</div>
+              <div class="client-role">Marcory, Abidjan</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Témoignage 4 -->
+        <div class="temoignage">
+          <div class="etoiles">★★★★☆</div>
+          <p class="temoignage-texte">« J'ai fait mon piercing ici, hygiène impeccable et personnel rassurant. Très satisfaite. »</p>
+          <div class="client">
+            <div class="client-avatar">GY</div>
+            <div>
+              <div class="client-nom">Grace Yao</div>
+              <div class="client-role">Treichville, Abidjan</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Témoignage 5 -->
+        <div class="temoignage">
+          <div class="etoiles">★★★★★</div>
+          <p class="temoignage-texte">« Le gommage du cuir chevelu m'a fait un bien fou. Cadre propre et ambiance agréable. J'y retourne ! »</p>
+          <div class="client">
+            <div class="client-avatar">MT</div>
+            <div>
+              <div class="client-nom">Mariam Touré</div>
+              <div class="client-role">Plateau, Abidjan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PIED DE PAGE / CONTACT ============ -->
+  <footer id="contact">
+    <div class="conteneur">
+      <div class="footer-grille">
+        <!-- Colonne 1 : Marque + logo -->
+        <div class="footer-col">
+          <img src="logo.png" alt="TREYA' COIFFURE" class="footer-logo-img" />
+          <p>Votre salon de coiffure afro à Abidjan, où chaque coiffure raconte votre histoire.</p>
+          <div class="reseaux">
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="Facebook">FB</a>
+            <a href="#" aria-label="TikTok">TT</a>
+          </div>
+        </div>
+
+        <!-- Colonne 2 : Coordonnées -->
+        <div class="footer-col">
+          <h3>Coordonnées</h3>
+          <p>📍 Cocody, Riviera 2 — Abidjan, Côte d'Ivoire</p>
+          <p>📞 <a href="tel:+2250707765532">+225 07 07 76 55 32</a></p>
+          <p>✉️ <a href="mailto:contact@treyacoiffure.ci">contact@treyacoiffure.ci</a></p>
+        </div>
+
+        <!-- Colonne 3 : Horaires -->
+        <div class="footer-col">
+          <h3>Horaires</h3>
+          <p>Lun – Sam : 8h – 20h</p>
+          <p>Dimanche : 10h – 17h</p>
+          <p>Jours fériés : sur rendez-vous</p>
+        </div>
+      </div>
+
+      <div class="footer-bas">
+        © 2026 TREYA' COIFFURE — Tous droits réservés. Fait avec ❤️ à Abidjan.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ BOUTON WHATSAPP FLOTTANT ============ -->
+  <!-- Le lien wa.me ouvre WhatsApp avec un message pré-rempli -->
+  <a
+    href="https://wa.me/2250707765532?text=Bonjour%20TREYA'%20COIFFURE%2C%20je%20souhaite%20prendre%20rendez-vous."
+    class="whatsapp-flottant"
+    target="_blank"
+    rel="noopener"
+    aria-label="Nous contacter sur WhatsApp"
+  >
+    <!-- Icône WhatsApp en SVG -->
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16.004 0h-.008C7.174 0 0 7.176 0 16c0 3.5 1.13 6.744 3.05 9.378L1.05 31.5l6.31-2.016A15.9 15.9 0 0 0 16.004 32C24.826 32 32 24.824 32 16S24.826 0 16.004 0zm9.31 22.594c-.386 1.09-1.92 1.994-3.142 2.258-.836.178-1.928.32-5.604-1.204-4.7-1.946-7.726-6.72-7.962-7.03-.226-.31-1.9-2.53-1.9-4.826s1.204-3.426 1.63-3.894c.35-.386.928-.562 1.482-.562.18 0 .342.01.488.016.426.018.64.044.922.718.35.844 1.204 2.94 1.31 3.156.106.214.176.466.034.776-.134.31-.252.45-.466.692-.214.242-.452.54-.646.726-.214.214-.438.448-.188.878.25.43 1.112 1.834 2.388 2.97 1.646 1.466 3.014 1.92 3.498 2.134.36.16.79.124 1.08-.196.36-.402.81-1.07 1.27-1.728.318-.466.726-.524 1.156-.364.438.152 2.766 1.304 3.242 1.54.476.238.792.354.908.55.118.196.118 1.124-.268 2.214z"/>
+    </svg>
+  </a>
+
+  <!-- ============ JAVASCRIPT ============ -->
+  <script>
+    // 1) Menu burger : ouvrir / fermer le menu sur mobile
+    const burger = document.getElementById('burger');
+    const menu = document.getElementById('menu');
+
+    burger.addEventListener('click', () => {
+      menu.classList.toggle('actif');
+    });
+
+    // 2) Fermer le menu après un clic sur un lien (mobile)
+    document.querySelectorAll('.menu a').forEach(lien => {
+      lien.addEventListener('click', () => menu.classList.remove('actif'));
+    });
+
+    // 3) Ajouter une ombre à l'en-tête lors du défilement
+    const entete = document.getElementById('entete');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        entete.classList.add('defilement');
+      } else {
+        entete.classList.remove('defilement');
+      }
+    });
+  </script>
+
+</body>
+</html>
